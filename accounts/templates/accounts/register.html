@@ -1,0 +1,127 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <!-- Left Image Section -->
+
+    <div class="auth-image register-image">
+
+        <div class="image-overlay">
+
+            <p>THE COZY TABLE</p>
+
+            <h1>
+                Gather around,<br>
+                enjoy every bite.
+            </h1>
+
+            <span>
+                Your favourite food and warm moments await.
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- Right Registration Form -->
+
+    <div class="auth-form-section">
+
+        <div class="auth-form-card">
+
+            <a href="/" class="auth-logo">
+                The Cozy Table<span>.</span>
+            </a>
+
+            <p class="auth-subtitle">
+                JOIN OUR FAMILY
+            </p>
+
+            <h2>Create Account</h2>
+
+            <p class="auth-description">
+                Create your account and enjoy delicious moments.
+            </p>
+
+            {% if form.errors %}
+                <div class="auth-error">
+                    Please check your details and try again.
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="id_username"
+                        placeholder="Choose a username"
+                        required
+                    >
+                    {% if form.username.errors %}
+                        <small>{{ form.username.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_password1">Password</label>
+
+                    <input
+                        type="password"
+                        name="password1"
+                        id="id_password1"
+                        placeholder="Create a password"
+                        required
+                    >
+                    {% if form.password1.errors %}
+                        <small>{{ form.password1.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="form-group">
+                    <label for="id_password2">Confirm Password</label>
+
+                    <input
+                        type="password"
+                        name="password2"
+                        id="id_password2"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                    {% if form.password2.errors %}
+                        <small>{{ form.password2.errors.0 }}</small>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="{% url 'login' %}">Sign In</a>
+            </p>
+
+            <a href="/" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

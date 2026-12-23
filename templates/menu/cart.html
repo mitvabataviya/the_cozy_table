@@ -1,0 +1,509 @@
+{% extends 'base.html' %}
+
+{% block title %}Your Shopping Cart — The Cozy Table{% endblock %}
+
+{% block content %}
+
+<style>
+
+.cart-section {
+    padding: 70px 8% 95px;
+    min-height: 80vh;
+    background: var(--bg-dark, #111111);
+    color: var(--text-main, #f5f3ef);
+}
+
+.cart-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: clamp(32px, 4.2vw, 44px);
+    margin-bottom: 32px;
+    line-height: 1.15;
+}
+
+.cart-box {
+    background: var(--bg-card, #1a1a1a);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    padding: 24px 26px;
+    border-radius: 2px;
+    margin-bottom: 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cart-box:hover {
+    border-color: var(--border-gold, rgba(212, 175, 55, 0.35));
+    transform: translateY(-2px);
+}
+
+.cart-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.cart-info {
+    color: var(--text-muted, #b5afa4);
+    font-size: 13.5px;
+    margin-top: 6px;
+}
+
+.cart-total {
+    color: var(--gold, #d4af37);
+    font-weight: 600;
+    font-size: 19px;
+    letter-spacing: 0.4px;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* QUANTITY CONTROL */
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-elevated, #161616);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 6px 10px;
+    border-radius: 2px;
+}
+
+.quantity-btn {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 0;
+    background: transparent;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    line-height: 1;
+}
+
+.quantity-btn:hover {
+    background: var(--gold, #d4af37);
+    border-color: var(--gold, #d4af37);
+    color: #111111;
+}
+
+.quantity-number {
+    min-width: 24px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+/* DUSTBIN BUTTON */
+
+.delete-btn {
+    width: 42px;
+    height: 42px;
+    background: rgba(212, 175, 55, 0.08);
+    color: var(--gold-soft, #e6c478);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 2px;
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-btn:hover {
+    background: #8b2e2e;
+    border-color: #8b2e2e;
+    color: #ffffff;
+    transform: scale(1.06);
+}
+
+.delete-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* GRAND TOTAL */
+
+.grand-total {
+    text-align: right;
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold, #d4af37);
+    font-weight: 600;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* EMPTY CART */
+
+.empty-cart {
+    text-align: center;
+    padding: 60px 24px;
+    background: var(--bg-card, #1a1a1a);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.empty-cart h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.empty-cart p {
+    color: var(--text-muted, #b5afa4);
+    font-size: 14px;
+}
+
+/* BUTTONS */
+
+.menu-btn {
+    display: inline-block;
+    margin-top: 20px;
+    margin-left: 10px;
+    padding: 12px 24px;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    text-decoration: none;
+    border-radius: 0;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    transition: all 0.25s ease;
+}
+
+.menu-btn:hover {
+    border-color: var(--gold, #d4af37);
+    color: var(--gold, #d4af37);
+}
+
+.empty-cart .menu-btn {
+    margin-left: 0;
+}
+
+.checkout-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 26px;
+    background: var(--gold, #d4af37);
+    color: #111111;
+    border: 1px solid var(--gold, #d4af37);
+    text-decoration: none;
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    transition: all 0.25s ease;
+}
+
+.checkout-btn:hover {
+    background: var(--gold-soft, #e6c478);
+    border-color: var(--gold-soft, #e6c478);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .cart-section {
+        padding: 50px 5% 75px;
+    }
+
+    .cart-box {
+        justify-content: flex-start;
+    }
+
+    .cart-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .cart-title {
+        font-size: 29px;
+    }
+
+    .grand-total {
+        text-align: left;
+    }
+
+    .menu-btn {
+        margin-left: 0;
+    }
+
+}
+
+</style>
+
+
+<section class="cart-section">
+
+    <h1 class="cart-title">
+        Your Shopping Cart 🛒
+    </h1>
+
+
+    {% if cart_items %}
+
+        {% for item in cart_items %}
+
+            <div class="cart-box">
+
+                <!-- FOOD IMAGE -->
+
+                {% if item.food_item.image_url %}
+
+                    <img
+                        src="{{ item.food_item.image_url }}"
+                        alt="{{ item.food_item.name }}"
+                        style="
+                            width: 110px;
+                            height: 100px;
+                            object-fit: cover;
+                            border-radius: 2px;
+                            border: 1px solid rgba(255, 255, 255, 0.12);
+                        "
+                    >
+
+                {% endif %}
+
+
+                <!-- FOOD DETAILS -->
+
+                <div>
+
+                    <div class="cart-name">
+                        {{ item.food_item.name }}
+                    </div>
+
+                    <div class="cart-info">
+                        Price: ₹{{ item.food_item.price }}
+                    </div>
+
+                    <div class="cart-info">
+                        Quantity: {{ item.quantity }}
+                    </div>
+
+                </div>
+
+
+                <!-- ITEM TOTAL -->
+
+                <div class="cart-total">
+                    ₹{{ item.total }}
+                </div>
+
+
+                <!-- QUANTITY AND REMOVE -->
+
+                <div class="cart-actions">
+
+                    <!-- PLUS MINUS FORM -->
+
+                    <form
+                        method="POST"
+                        action="{% url 'update_cart' item.food_item.id %}"
+                        class="quantity-form"
+                    >
+
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="quantity"
+                            value="{{ item.quantity }}"
+                            class="quantity-value"
+                        >
+
+                        <div class="quantity-control">
+
+                            <!-- MINUS -->
+
+                            <button
+                                type="button"
+                                class="quantity-btn minus-btn"
+                                aria-label="Decrease quantity"
+                            >
+                                −
+                            </button>
+
+                            <!-- QUANTITY -->
+
+                            <span class="quantity-number">
+                                {{ item.quantity }}
+                            </span>
+
+                            <!-- PLUS -->
+
+                            <button
+                                type="button"
+                                class="quantity-btn plus-btn"
+                                aria-label="Increase quantity"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- DUSTBIN REMOVE FORM -->
+
+                    <form
+                        method="POST"
+                        action="{% url 'remove_from_cart' item.food_item.id %}"
+                        onsubmit="return confirm('Remove this item from your cart?');"
+                    >
+
+                        {% csrf_token %}
+
+                        <button
+                            type="submit"
+                            class="delete-btn"
+                            title="Remove Item"
+                            aria-label="Remove {{ item.food_item.name }}"
+                        >
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M3 6h18"/>
+                                <path d="M8 6V4h8v2"/>
+                                <path d="M19 6l-1 14H6L5 6"/>
+                                <path d="M10 11v5"/>
+                                <path d="M14 11v5"/>
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+
+        <!-- GRAND TOTAL -->
+
+        <div class="grand-total">
+            Grand Total: ₹{{ grand_total }}
+        </div>
+
+
+        <!-- CHECKOUT -->
+
+        <a href="{% url 'checkout' %}" class="checkout-btn">
+            Proceed to Checkout →
+        </a>
+
+        <a href="{% url 'menu' %}" class="menu-btn">
+            Continue Shopping
+        </a>
+
+
+    {% else %}
+
+        <!-- EMPTY CART -->
+
+        <div class="empty-cart">
+
+            <h2>Your Cart is Empty</h2>
+
+            <p>
+                Add some delicious food to your cart!
+            </p>
+
+            <a href="{% url 'menu' %}" class="menu-btn">
+                Explore Menu
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- QUANTITY JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function() {
+
+    const quantityForms = document.querySelectorAll(
+        ".quantity-form"
+    );
+
+    quantityForms.forEach(function(form) {
+
+        const minusBtn = form.querySelector(".minus-btn");
+
+        const plusBtn = form.querySelector(".plus-btn");
+
+        const quantityInput = form.querySelector(
+            ".quantity-value"
+        );
+
+
+        // MINUS BUTTON
+
+        minusBtn.addEventListener("click", function() {
+
+            let quantity = parseInt(quantityInput.value);
+
+            if (quantity > 1) {
+
+                quantityInput.value = quantity - 1;
+
+                form.requestSubmit();
+
+            }
+
+        });
+
+
+        // PLUS BUTTON
+
+        plusBtn.addEventListener("click", function() {
+
+            let quantity = parseInt(quantityInput.value);
+
+            quantityInput.value = quantity + 1;
+
+            form.requestSubmit();
+
+        });
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

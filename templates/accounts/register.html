@@ -1,0 +1,342 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | The Cozy Table</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #111111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+            font-family: 'DM Sans', sans-serif;
+            color: #F5F0E6;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 680px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #191919;
+            border: 1px solid #34302a;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .auth-left {
+            background: #211b17;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .chef-image {
+            width: 270px;
+            height: 270px;
+            object-fit: contain;
+            border-radius: 50%;
+            background: #F5F0E6;
+            padding: 8px;
+            border: 3px solid #C9A45C;
+            margin-bottom: 28px;
+        }
+
+        .auth-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #F5F0E6;
+            margin-bottom: 12px;
+        }
+
+        .auth-left p {
+            color: #d0c5b8;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .auth-right {
+            padding: 45px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .small-heading {
+            color: #C9A45C;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .auth-right h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #F5F0E6;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #aaa29a;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #EDE5D8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px;
+            background: #222222;
+            border: 1px solid #494139;
+            color: #F5F0E6;
+            border-radius: 4px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #C9A45C;
+            box-shadow: 0 0 0 2px rgba(201,164,92,0.12);
+        }
+
+        .form-group input::placeholder {
+            color: #858078;
+        }
+
+        .error {
+            color: #e58d7d;
+            font-size: 13px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #aaa29a;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            margin-top: 8px;
+            background: #C9A45C;
+            color: #17130e;
+            border: 1px solid #C9A45C;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .register-btn:hover {
+            background: transparent;
+            color: #C9A45C;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            color: #aaa29a;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #C9A45C;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            color: #aaa29a;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #C9A45C;
+        }
+
+        @media(max-width: 750px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                padding: 30px 20px;
+            }
+
+            .chef-image {
+                width: 170px;
+                height: 170px;
+            }
+
+            .auth-left h1 {
+                font-size: 28px;
+            }
+
+            .auth-right {
+                padding: 35px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-left">
+
+        <img
+            src="{% static 'images/chef.png' %}"
+            alt="The Cozy Table Chef"
+            class="chef-image"
+        >
+
+        <h1>The Cozy Table</h1>
+
+        <p>
+            Good Food. Great Moments.
+            <br>
+            Join us and make every meal memorable.
+        </p>
+
+    </div>
+
+    <div class="auth-right">
+
+        <p class="small-heading">JOIN OUR FAMILY</p>
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Create your account and enjoy delicious moments.
+        </p>
+
+        <form method="POST" action="{% url 'register' %}">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Choose a username"
+                    value="{{ form.username.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.username.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password1"
+                    placeholder="Create a password"
+                    required
+                >
+
+                {% for error in form.password1.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+                <p class="help-text">
+                    Password must meet Django's password requirements.
+                </p>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    name="password2"
+                    placeholder="Confirm your password"
+                    required
+                >
+
+                {% for error in form.password2.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+        <a href="/" class="back-home">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

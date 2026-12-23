@@ -1,0 +1,333 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | The Cozy Table</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #EDE5D8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            font-family: 'DM Sans', sans-serif;
+            color: #49392F;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #FFFCF5;
+            border: 1px solid #E1D5C5;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(73, 57, 47, 0.12);
+        }
+
+        /* LEFT PANEL */
+
+        .login-left {
+            background: #E8DCC9;
+            color: #49392F;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .login-left img {
+            width: 250px;
+            height: 250px;
+            max-width: 100%;
+            object-fit: contain;
+            margin-bottom: 25px;
+        }
+
+        .login-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #49392F;
+        }
+
+        .login-left p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #756658;
+        }
+
+        .admin-tag {
+            margin-top: 25px;
+            padding: 10px 22px;
+            border: 1px solid #657A59;
+            border-radius: 30px;
+            color: #657A59;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        /* RIGHT PANEL */
+
+        .login-right {
+            padding: 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .small-heading {
+            color: #657A59;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .login-right h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #49392F;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #9A8372;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #49392F;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #DED3C5;
+            border-radius: 8px;
+            outline: none;
+            background: #FAF7F0;
+            color: #49392F;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-group input::placeholder {
+            color: #A99A8A;
+        }
+
+        .form-group input:focus {
+            border-color: #657A59;
+            box-shadow: 0 0 0 3px rgba(101, 122, 89, 0.10);
+        }
+
+        /* ERROR MESSAGE */
+
+        .error {
+            background: #FCE8E6;
+            color: #B3261E;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        /* BUTTON */
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            background: #657A59;
+            color: white;
+            border: 1px solid #657A59;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: #49392F;
+            border-color: #49392F;
+        }
+
+        /* BACK LINK */
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 28px;
+        }
+
+        .bottom-text a {
+            color: #657A59;
+            font-weight: 700;
+            font-size: 14px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .bottom-text a:hover {
+            color: #C77B56;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 750px) {
+
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .login-left {
+                padding: 30px 20px;
+            }
+
+            .login-left img {
+                width: 160px;
+                height: 160px;
+            }
+
+            .login-left h1 {
+                font-size: 28px;
+            }
+
+            .login-right {
+                padding: 35px 25px;
+            }
+
+            .login-right h2 {
+                font-size: 30px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT SIDE -->
+
+    <div class="login-left">
+
+        <img
+            src="{% static 'images/chef.png' %}"
+            alt="The Cozy Table Chef"
+        >
+
+        <h1>The Cozy Table</h1>
+
+        <p>
+            Good Food. Great Memories.
+            <br>
+            Manage your restaurant and create
+            wonderful dining experiences.
+        </p>
+
+        <div class="admin-tag">
+            ADMINISTRATION PANEL
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+
+    <div class="login-right">
+
+        <p class="small-heading">
+            RESTAURANT MANAGEMENT
+        </p>
+
+        <h2>Welcome Admin!</h2>
+
+        <p class="subtitle">
+            Login to access your admin dashboard.
+        </p>
+
+        {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'admin_login' %}">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>Admin Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter admin username"
+                    required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter admin password"
+                    required
+                >
+
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login to Dashboard
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            <a href="/">
+                ← Back to Website
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

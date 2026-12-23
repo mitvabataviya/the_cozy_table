@@ -1,0 +1,146 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}The Cozy Table{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    {% block extra_css %}{% endblock %}
+
+    <style>
+        /* NAVBAR LOGO */
+
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .navbar .logo img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .navbar .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: #F5F0E6;
+            white-space: nowrap;
+        }
+
+        .navbar .logo-text span {
+            color: #C77B56;
+        }
+
+        @media (max-width: 600px) {
+            .navbar .logo img {
+                width: 48px;
+                height: 48px;
+            }
+
+            .navbar .logo-text {
+                font-size: 19px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    {% block navbar %}
+
+    <nav class="navbar">
+
+        <!-- LOGO + BRAND NAME -->
+
+        <a href="/" class="logo">
+
+            <img src="{% static 'images/logo-animation.gif' %}"
+                 alt="The Cozy Table Logo">
+
+            <span class="logo-text">
+                The Cozy Table<span>.</span>
+            </span>
+
+        </a>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/#about">About</a></li>
+            <li><a href="{% url 'menu' %}">Menu</a></li>
+            <li><a href="{% url 'cart' %}">Cart</a></li>
+            <li><a href="/#contact">Contact</a></li>
+        </ul>
+
+        <div class="nav-auth">
+
+            {% if user.is_authenticated and not user.is_staff %}
+
+                <span class="nav-greeting">
+                    Hi, {{ user.username }}
+                </span>
+
+                <form method="POST"
+                      action="/accounts/logout/"
+                      class="logout-form">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="nav-btn">
+                        Logout
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <a href="/accounts/login/" class="nav-login">
+                    Login
+                </a>
+
+                <a href="/accounts/register/" class="nav-btn">
+                    Sign Up
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </nav>
+
+    {% endblock %}
+
+
+    {% block content %}
+    {% endblock %}
+
+
+    {% block footer %}
+
+    <footer class="site-footer">
+        <p>© 2026 The Cozy Table. Made with love.</p>
+    </footer>
+
+    {% endblock %}
+
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

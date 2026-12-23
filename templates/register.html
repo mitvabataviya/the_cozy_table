@@ -1,0 +1,292 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | The Cozy Table</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #1b100d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            color: #49392f;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f5f0e6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .register-left {
+            background: #493027;
+            color: #f5f0e6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .register-left img {
+            width: 230px;
+            max-width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .register-left h1 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .register-left p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #e5d4c5;
+        }
+
+        .register-right {
+            padding: 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .register-right h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #493027;
+        }
+
+        .subtitle {
+            color: #88776c;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d8c9b9;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: #c87836;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #88776c;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #c87836;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .register-btn:hover {
+            background: #a85d27;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #c87836;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            .register-container {
+                grid-template-columns: 1fr;
+            }
+
+            .register-left {
+                padding: 30px;
+            }
+
+            .register-left img {
+                width: 150px;
+            }
+
+            .register-left h1 {
+                font-size: 27px;
+            }
+
+            .register-right {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="register-left">
+
+        <img src="{% static 'images/chef.png' %}" alt="Chef">
+
+        <h1>The Cozy Table</h1>
+
+        <p>
+            Good Food, Great Memories.
+            <br>
+            Create your account and enjoy
+            delicious moments with us.
+        </p>
+
+    </div>
+
+
+    <div class="register-right">
+
+        <h2>Create Account</h2>
+
+        <p class="subtitle">
+            Join The Cozy Table today!
+        </p>
+
+        <form method="POST" action="{% url 'register' %}">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="form-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    value="{{ form.username.value|default:'' }}"
+                    required
+                >
+
+                {% for error in form.username.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password1"
+                    placeholder="Create password"
+                    required
+                >
+
+                {% for error in form.password1.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+                <p class="help-text">
+                    Password must meet Django's password requirements.
+                </p>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    name="password2"
+                    placeholder="Confirm your password"
+                    required
+                >
+
+                {% for error in form.password2.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+
+            </div>
+
+
+            <button type="submit" class="register-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>

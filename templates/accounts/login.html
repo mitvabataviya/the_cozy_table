@@ -1,0 +1,322 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | The Cozy Table</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #111111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 35px 20px;
+            font-family: 'DM Sans', sans-serif;
+            color: #F5F0E6;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #191919;
+            border: 1px solid #34302a;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .auth-left {
+            position: relative;
+            background: #211b17;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            overflow: hidden;
+        }
+
+        .auth-left::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(0,0,0,0.08),
+                rgba(0,0,0,0.65)
+            );
+            z-index: 1;
+        }
+
+        .chef-image {
+            width: 270px;
+            height: 270px;
+            object-fit: contain;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 25px;
+            border-radius: 50%;
+            background: #F5F0E6;
+            padding: 8px;
+            border: 3px solid #C9A45C;
+        }
+
+        .auth-left h1,
+        .auth-left p {
+            position: relative;
+            z-index: 2;
+        }
+
+        .auth-left h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #F5F0E6;
+            margin-bottom: 12px;
+        }
+
+        .auth-left p {
+            color: #d0c5b8;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .auth-right {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .small-heading {
+            color: #C9A45C;
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .auth-right h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            color: #F5F0E6;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #aaa29a;
+            font-size: 14px;
+            margin-bottom: 35px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #EDE5D8;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            background: #222222;
+            border: 1px solid #494139;
+            color: #F5F0E6;
+            border-radius: 4px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: #C9A45C;
+            box-shadow: 0 0 0 2px rgba(201,164,92,0.12);
+        }
+
+        .form-group input::placeholder {
+            color: #858078;
+        }
+
+        .error {
+            color: #e58d7d;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 8px;
+            background: #C9A45C;
+            color: #17130e;
+            border: 1px solid #C9A45C;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover {
+            background: transparent;
+            color: #C9A45C;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 28px;
+            color: #aaa29a;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #C9A45C;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .bottom-text a:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #aaa29a;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .back-home:hover {
+            color: #C9A45C;
+        }
+
+        @media(max-width: 750px) {
+            .auth-container {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                padding: 35px 20px;
+            }
+
+            .chef-image {
+                width: 170px;
+                height: 170px;
+            }
+
+            .auth-left h1 {
+                font-size: 28px;
+            }
+
+            .auth-right {
+                padding: 40px 25px;
+            }
+
+            .auth-right h2 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-left">
+
+        <img
+            src="{% static 'images/chef.png' %}"
+            alt="The Cozy Table Chef"
+            class="chef-image"
+        >
+
+        <h1>The Cozy Table</h1>
+
+        <p>
+            Good Food. Great Moments.
+            <br>
+            Welcome back to your favourite place.
+        </p>
+
+    </div>
+
+    <div class="auth-right">
+
+        <p class="small-heading">WELCOME BACK</p>
+
+        <h2>Login</h2>
+
+        <p class="subtitle">
+            Please enter your details to continue.
+        </p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label>Username</label>
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="login-btn">
+                Login to Account
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </p>
+
+        <a href="/" class="back-home">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

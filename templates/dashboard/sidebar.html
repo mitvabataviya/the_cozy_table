@@ -1,0 +1,130 @@
+
+<style>
+    .sidebar {
+        width: 250px;
+        min-width: 250px;
+        background: #49392F;
+        color: #F5F0E6;
+        padding: 25px 15px;
+        min-height: 100vh;
+        flex-shrink: 0;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .sidebar .logo {
+        font-family: 'Playfair Display', serif;
+        font-size: 23px;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .sidebar .subtitle {
+        text-align: center;
+        font-size: 11px;
+        color: #D8C9B8;
+        margin-bottom: 35px;
+    }
+
+    .sidebar .menu-title {
+        color: #C77B56;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        margin: 25px 10px 12px;
+    }
+
+    .sidebar a {
+        display: block;
+        color: #F5F0E6;
+        text-decoration: none;
+        padding: 12px 10px;
+        border-radius: 8px;
+        margin-bottom: 7px;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+        background: #C77B56;
+        color: white;
+    }
+
+    .sidebar .logout-btn {
+        width: 100%;
+        display: block;
+        background: transparent;
+        color: #F5F0E6;
+        text-align: left;
+        padding: 12px 10px;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        cursor: pointer;
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    .sidebar .logout-btn:hover {
+        background: #C77B56;
+        color: white;
+    }
+
+    @media (max-width: 800px) {
+        .sidebar {
+            width: 100%;
+            min-width: 100%;
+            min-height: auto;
+        }
+    }
+</style>
+
+<aside class="sidebar">
+
+    <div class="logo">The Cozy Table</div>
+    <div class="subtitle">Restaurant Management</div>
+
+    <div class="menu-title">MAIN MENU</div>
+
+    <a href="{% url 'dashboard' %}"
+       class="{% if request.path == '/dashboard/' %}active{% endif %}">
+        ▦ Dashboard
+    </a>
+
+    <a href="{% url 'food_items' %}"
+       class="{% if request.resolver_match.url_name == 'food_items' or request.resolver_match.url_name == 'food_add' or request.resolver_match.url_name == 'food_edit' %}active{% endif %}">
+        🍽 Food Items
+    </a>
+
+    <a href="{% url 'orders' %}"
+       class="{% if request.resolver_match.url_name == 'orders' %}active{% endif %}">
+        ▤ Orders
+    </a>
+
+    <a href="{% url 'tables' %}"
+       class="{% if request.resolver_match.url_name == 'tables' or request.resolver_match.url_name == 'table_add' or request.resolver_match.url_name == 'table_edit' %}active{% endif %}">
+        ▦ Tables
+    </a>
+
+    <a href="{% url 'offers' %}"
+       class="{% if request.resolver_match.url_name == 'offers' or request.resolver_match.url_name == 'offer_add' or request.resolver_match.url_name == 'offer_edit' %}active{% endif %}">
+        ✧ Offers
+    </a>
+
+    <div class="menu-title">OTHER</div>
+
+    <a href="{% url 'home' %}">
+        🏠 Visit Website
+    </a>
+
+    <a href="/admin/">
+        ⚙ Django Admin
+    </a>
+
+    <form method="POST" action="{% url 'admin_logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">
+            ↪ Logout
+        </button>
+    </form>
+
+</aside>

@@ -1,0 +1,105 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <!-- Left Image Section -->
+
+    <div class="auth-image login-image">
+
+        <div class="image-overlay">
+            <p>THE COZY TABLE</p>
+
+            <h1>
+                Good food,<br>
+                beautiful moments.
+            </h1>
+
+            <span>
+                A little place of comfort and happiness.
+            </span>
+        </div>
+
+    </div>
+
+
+    <!-- Right Login Form -->
+
+    <div class="auth-form-section">
+
+        <div class="auth-form-card">
+
+            <a href="/" class="auth-logo">
+                The Cozy Table<span>.</span>
+            </a>
+
+            <p class="auth-subtitle">
+                WELCOME BACK
+            </p>
+
+            <h2>Sign In</h2>
+
+            <p class="auth-description">
+                Welcome back! Please enter your details.
+            </p>
+
+            {% if form.errors %}
+                <div class="auth-error">
+                    Invalid username or password.
+                    Please try again.
+                </div>
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="id_username">Username</label>
+
+                    <input
+                        type="text"
+                        name="username"
+                        id="id_username"
+                        placeholder="Enter your username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="id_password">Password</label>
+
+                    <input
+                        type="password"
+                        name="password"
+                        id="id_password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" class="auth-submit">
+                    Sign In
+                </button>
+
+            </form>
+
+            <p class="auth-switch">
+                Don't have an account?
+                <a href="{% url 'register' %}">Create Account</a>
+            </p>
+
+            <a href="/" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

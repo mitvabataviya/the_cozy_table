@@ -1,0 +1,390 @@
+{% extends 'base.html' %}
+
+{% block title %}Menu — The Cozy Table{% endblock %}
+
+{% block content %}
+
+<style>
+/* MENU PAGE - DARK LUXURY THEME */
+
+.menu-page {
+    background: var(--bg-dark, #111111);
+    color: var(--text-main, #f5f3ef);
+    min-height: 100vh;
+    padding: 70px 7% 95px;
+}
+
+/* MENU HEADING */
+
+.menu-heading {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 30px;
+}
+
+.menu-heading .subtitle {
+    color: var(--gold, #d4af37);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+}
+
+.menu-heading h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 50px);
+    color: #ffffff;
+    margin-bottom: 14px;
+    line-height: 1.15;
+}
+
+.menu-heading p {
+    color: var(--text-muted, #b5afa4);
+    font-size: 14.5px;
+    line-height: 1.75;
+}
+
+/* CATEGORY FILTER */
+
+.category-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 34px auto 48px;
+}
+
+.category-filter a {
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    color: var(--text-muted, #b5afa4);
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    background: transparent;
+    transition: all 0.25s ease;
+}
+
+.category-filter a:hover {
+    border-color: var(--gold, #d4af37);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.category-filter a.active {
+    background: var(--gold, #d4af37);
+    border-color: var(--gold, #d4af37);
+    color: #111111;
+    font-weight: 600;
+}
+
+/* FOOD GRID */
+
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    max-width: 1240px;
+    margin: auto;
+}
+
+/* FOOD CARD */
+
+.food-card {
+    background: var(--bg-card, #1a1a1a);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.food-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--border-gold, rgba(212, 175, 55, 0.35));
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+}
+
+.food-card img {
+    width: 100%;
+    height: 225px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.food-card:hover img {
+    transform: scale(1.06);
+}
+
+.no-image {
+    height: 225px;
+    background: var(--bg-elevated, #161616);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold, #d4af37);
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    letter-spacing: 0.5px;
+}
+
+/* FOOD INFORMATION */
+
+.food-info {
+    padding: 22px 24px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.food-category {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(212, 175, 55, 0.12);
+    color: var(--gold-soft, #e6c478);
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 5px 11px;
+    border-radius: 2px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.8px;
+    margin-bottom: 13px;
+    text-transform: uppercase;
+}
+
+.food-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 23px;
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+.food-info p {
+    color: var(--text-muted, #b5afa4);
+    font-size: 13.5px;
+    line-height: 1.7;
+    min-height: 44px;
+    flex: 1;
+}
+
+.food-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    margin-top: 18px;
+    padding-top: 16px;
+}
+
+.food-bottom strong {
+    display: block;
+    color: var(--gold, #d4af37);
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.add-cart-btn {
+    margin-top: 14px;
+    width: 100%;
+    padding: 12px 18px;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.add-cart-btn:hover {
+    background: var(--gold, #d4af37);
+    border-color: var(--gold, #d4af37);
+    color: #111111;
+    font-weight: 600;
+}
+
+/* EMPTY MENU */
+
+.empty-menu {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 65px 24px;
+    background: var(--bg-card, #1a1a1a);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}
+
+.empty-menu h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.empty-menu p {
+    color: var(--text-muted, #b5afa4);
+    font-size: 14px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-page {
+        padding: 48px 5% 75px;
+    }
+
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+
+    .category-filter {
+        gap: 8px;
+    }
+
+    .category-filter a {
+        padding: 9px 15px;
+        font-size: 12px;
+    }
+}
+</style>
+
+
+<!-- MENU PAGE -->
+
+<section class="menu-page">
+
+    <!-- HEADING -->
+
+    <div class="menu-heading">
+
+        <div class="subtitle">
+            MADE WITH LOVE
+        </div>
+
+        <h1>Explore Our Menu</h1>
+
+        <p>
+            Discover our delicious and specially selected dishes.
+            Fresh food, beautiful moments and unforgettable flavours.
+        </p>
+
+    </div>
+
+
+    <!-- CATEGORY FILTER -->
+
+    <div class="category-filter">
+
+        <a href="{% url 'menu' %}"
+           class="{% if not selected_category %}active{% endif %}">
+            All
+        </a>
+
+        {% for category in categories %}
+
+        <a href="?category={{ category|urlencode }}"
+           class="{% if selected_category == category %}active{% endif %}">
+            {{ category }}
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- FOOD ITEMS -->
+
+    <div class="menu-container">
+
+        {% for item in food_items %}
+
+        <div class="food-card">
+
+            {% if item.image_url %}
+
+                <img
+                    src="{{ item.image_url }}"
+                    alt="{{ item.name }}"
+                >
+
+            {% else %}
+
+                <div class="no-image">
+                    The Cozy Table
+                </div>
+
+            {% endif %}
+
+
+            <div class="food-info">
+
+                <span class="food-category">
+                    {{ item.category }}
+                </span>
+
+                <h2>{{ item.name }}</h2>
+
+                <p>
+                    {{ item.description }}
+                </p>
+
+
+                <div class="food-bottom">
+
+                   <strong>
+                       ₹{{ item.price }}
+                   </strong>
+
+                   <form method="POST"
+                        action="{% url 'add_to_cart' item.id %}">
+
+                        {% csrf_token %}
+
+                     <button type="submit" class="add-cart-btn">
+                           Add to Cart +
+                     </button>
+
+                    </form>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty-menu">
+
+            <h2>No Food Items Found!</h2>
+
+            <p>
+                Please explore another category
+                or check back soon.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

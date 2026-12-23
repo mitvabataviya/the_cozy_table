@@ -1,0 +1,1113 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<style>
+
+/* ALL NAVBAR LINKS SIZE */
+
+.navbar .nav-links a {
+    font-size: 18px !important;
+    font-weight: 600;
+}
+
+/* NAVBAR LINK HOVER */
+
+.navbar .nav-links a:hover {
+    color: #C77B56;
+    transition: 0.3s;
+}
+
+/* BIGGER PROMO SLIDER */
+
+.promo-slider {
+    position: relative;
+    width: 100%;
+    height: 700px;
+    min-height: 700px;
+    overflow: hidden;
+}
+
+.promo-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 700px;
+}
+
+.promo-slide .hero-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.promo-slide[style*="background-image"] {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* SLIDER CONTENT */
+
+.promo-content {
+    position: relative;
+    z-index: 2;
+}
+
+/* BOOKING SECTION LIGHT OVERLAY */
+
+.contact-booking-section {
+    position: relative;
+    isolation: isolate;
+}
+
+.contact-booking-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(245, 240, 230, 0.22);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.contact-booking-section > .home-container {
+    position: relative;
+    z-index: 1;
+}
+
+.booking-box {
+    position: relative;
+    z-index: 1;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .promo-slider {
+        height: 600px;
+        min-height: 600px;
+    }
+
+    .promo-slide {
+        min-height: 600px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .promo-slider {
+        height: 520px;
+        min-height: 520px;
+    }
+
+    .promo-slide {
+        min-height: 520px;
+    }
+}
+
+</style>
+
+{% endblock %}
+
+
+{% block content %}
+
+<div class="home-page">
+
+    <!-- HERO PROMO SLIDER -->
+
+    <section class="promo-slider">
+
+        <!-- SLIDE 1: 50% OFF -->
+
+        <div class="promo-slide active">
+
+            <video class="hero-video"
+                   autoplay muted playsinline
+                   poster="{% static 'images/pizza1.jpg' %}">
+
+                <source src="{% static 'images/video_1.mp4' %}" type="video/mp4">
+
+            </video>
+
+            <div class="promo-content">
+
+                <p class="promo-small">✦ SPECIAL OFFER ✦</p>
+
+                <h1>Get Up To <span>50% OFF</span></h1>
+
+                <p>
+                    Enjoy hot cheesy pizza and amazing flavours with our special
+                    50% OFF promotional offer. Make every meal a memorable experience!
+                </p>
+
+                <a href="#categories" class="lux-btn">Explore Menu</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SLIDE 2: BUY 1 GET 1 -->
+
+        <div class="promo-slide">
+
+            <video class="hero-video"
+                   autoplay muted playsinline
+                   poster="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1600">
+
+                <source src="{% static 'images/video_2.mp4' %}" type="video/mp4">
+
+            </video>
+
+            <div class="promo-content">
+
+                <p class="promo-small">✦ LIMITED TIME OFFER ✦</p>
+
+                <h1>BUY 1 <span>GET 1</span></h1>
+
+                <p>
+                    More sweet moments, more happiness! Enjoy our special Buy 1
+                    Get 1 treat deal on freshly crafted favourites.
+                </p>
+
+                <a href="#categories" class="lux-btn">Grab The Offer</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SLIDE 3: WELCOME -->
+
+        <div class="promo-slide"
+             style="background-image: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600');">
+
+            <div class="promo-content">
+
+                <p class="promo-small">✦ WELCOME TO THE COZY TABLE ✦</p>
+
+                <h1>Delicious Food. <span>Beautiful Moments.</span></h1>
+
+                <p>
+                    Discover your favourite dishes, enjoy a warm atmosphere and
+                    create unforgettable memories with us.
+                </p>
+
+                <a href="#about" class="lux-btn">Discover Our Story</a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SLIDER DOTS -->
+
+        <div class="slider-dots">
+
+            <button class="slider-dot active"
+                    type="button"
+                    aria-label="Slide 1"></button>
+
+            <button class="slider-dot"
+                    type="button"
+                    aria-label="Slide 2"></button>
+
+            <button class="slider-dot"
+                    type="button"
+                    aria-label="Slide 3"></button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ABOUT / STORY + INFO STRIP -->
+
+    <section class="story-section reveal" id="about">
+
+        <div class="home-container">
+
+            <div class="story-grid">
+
+                <div class="story-copy">
+
+                    <span class="eyebrow-label">Discover</span>
+
+                    <h2 class="display-title echo-heading"
+                        data-text="Our Delicious Story">
+
+                        Our Delicious Story
+
+                    </h2>
+
+                    <p>
+                        At The Cozy Table, food is more than just a meal. It's about
+                        bringing people together, sharing smiles and creating memories
+                        around a beautiful table with warm hospitality.
+                    </p>
+
+                    <a href="#contact" class="text-link-gold">
+                        Reserve your table
+                    </a>
+
+                </div>
+
+
+                <div class="story-media">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000"
+                        alt="Dining space"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- INFO STRIP -->
+
+            <div class="info-strip">
+
+                <div class="info-cell">
+
+                    <span class="info-icon">📍</span>
+
+                    <div>
+                        <h4>Locate Us</h4>
+                        <span>The Cozy Table Dining Hall</span>
+                    </div>
+
+                </div>
+
+
+                <div class="info-cell">
+
+                    <span class="info-icon">🕒</span>
+
+                    <div>
+                        <h4>Open Hours</h4>
+                        <span>Mon to Sun: 9:00 AM - 11:00 PM</span>
+                    </div>
+
+                </div>
+
+
+                <div class="info-cell">
+
+                    <span class="info-icon">📞</span>
+
+                    <div>
+                        <h4>Reservation</h4>
+                        <span>Book Online or Join Family</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ALL 6 CATEGORIES GRID -->
+
+    <section class="categories-grid-section" id="categories">
+
+        <div class="home-container">
+
+            <div class="section-center-head reveal">
+
+                <span class="eyebrow-label">Made With Love</span>
+
+                <h2 class="display-title echo-heading"
+                    data-text="Our Special Selection">
+
+                    Our Special Selection
+
+                </h2>
+
+                <p>
+                    Select any category below to explore items on the menu.
+                </p>
+
+            </div>
+
+
+            <div class="food-grid">
+
+
+                <!-- PIZZA -->
+
+                <div class="home-food-card reveal">
+
+                    <a class="home-card-link"
+                       href="{% url 'menu' %}?category=Pizza"
+                       aria-label="View Pizza food items"></a>
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1579751626657-72bc17010498?w=800"
+                            alt="Pizza"
+                        >
+
+                    </div>
+
+                    <div class="food-details">
+
+                        <span class="food-tag">Customer Favourite</span>
+
+                        <h3>Pizza</h3>
+
+                        <p>
+                            Delicious pizzas with fresh toppings, rich cheese and a crispy crust.
+                        </p>
+
+                        <a href="{% url 'menu' %}?category=Pizza"
+                           class="show-more-btn">
+                            Show More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BURGER -->
+
+                <div class="home-food-card reveal">
+
+                    <a class="home-card-link"
+                       href="{% url 'menu' %}?category=Burger"
+                       aria-label="View Burger food items"></a>
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800"
+                            alt="Burger"
+                        >
+
+                    </div>
+
+                    <div class="food-details">
+
+                        <span class="food-tag">Best Seller</span>
+
+                        <h3>Burger</h3>
+
+                        <p>
+                            Juicy burgers prepared with fresh ingredients and soft toasted buns.
+                        </p>
+
+                        <a href="{% url 'menu' %}?category=Burger"
+                           class="show-more-btn">
+                            Show More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- PASTA -->
+
+                <div class="home-food-card reveal">
+
+                    <a class="home-card-link"
+                       href="{% url 'menu' %}?category=Pasta"
+                       aria-label="View Pasta food items"></a>
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=800"
+                            alt="Pasta"
+                        >
+
+                    </div>
+
+                    <div class="food-details">
+
+                        <span class="food-tag">Chef's Special</span>
+
+                        <h3>Pasta</h3>
+
+                        <p>
+                            Enjoy delicious pasta made with flavourful sauces, herbs and fresh ingredients.
+                        </p>
+
+                        <a href="{% url 'menu' %}?category=Pasta"
+                           class="show-more-btn">
+                            Show More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- SALADS -->
+
+                <div class="home-food-card reveal">
+
+                    <a class="home-card-link"
+                       href="{% url 'menu' %}?category=Salads"
+                       aria-label="View Salads food items"></a>
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=800"
+                            alt="Salads"
+                        >
+
+                    </div>
+
+                    <div class="food-details">
+
+                        <span class="food-tag">Fresh &amp; Healthy</span>
+
+                        <h3>Salads</h3>
+
+                        <p>
+                            Fresh and colourful salads prepared with crisp vegetables and tasty dressings.
+                        </p>
+
+                        <a href="{% url 'menu' %}?category=Salads"
+                           class="show-more-btn">
+                            Show More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- DESSERTS -->
+
+                <div class="home-food-card reveal">
+
+                    <a class="home-card-link"
+                       href="{% url 'menu' %}?category=Desserts"
+                       aria-label="View Desserts food items"></a>
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800"
+                            alt="Desserts"
+                        >
+
+                    </div>
+
+                    <div class="food-details">
+
+                        <span class="food-tag">Sweet Moments</span>
+
+                        <h3>Desserts</h3>
+
+                        <p>
+                            Make every meal special with our delightful collection of sweet treats.
+                        </p>
+
+                        <a href="{% url 'menu' %}?category=Desserts"
+                           class="show-more-btn">
+                            Show More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- BEVERAGES -->
+
+                <div class="home-food-card reveal">
+
+                    <a class="home-card-link"
+                       href="{% url 'menu' %}?category=Beverages"
+                       aria-label="View Beverages food items"></a>
+
+                    <div class="food-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1544145945-f90425340c7e?w=800"
+                            alt="Beverages"
+                        >
+
+                    </div>
+
+                    <div class="food-details">
+
+                        <span class="food-tag">Refresh Yourself</span>
+
+                        <h3>Beverages</h3>
+
+                        <p>
+                            Refresh yourself with our selection of delicious and cool beverages.
+                        </p>
+
+                        <a href="{% url 'menu' %}?category=Beverages"
+                           class="show-more-btn">
+                            Show More →
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- WHAT WE OFFER TABS -->
+
+    <section class="services-section reveal">
+
+        <div class="home-container">
+
+            <div class="services-top">
+
+                <div>
+
+                    <span class="eyebrow-label">What we offer</span>
+
+                    <h2 class="display-title echo-heading"
+                        data-text="Our Great Services">
+
+                        Our Great Services
+
+                    </h2>
+
+                    <p>
+                        The atmosphere sets the stage. From lively group tables to
+                        quick orders, every detail is designed around comfort.
+                    </p>
+
+                </div>
+
+
+                <div class="service-tabs" role="tablist">
+
+                    <button type="button"
+                            class="service-tab active"
+                            data-tab="events">
+                        Events
+                    </button>
+
+                    <button type="button"
+                            class="service-tab"
+                            data-tab="specials">
+                        Special Menus
+                    </button>
+
+                    <button type="button"
+                            class="service-tab"
+                            data-tab="delivery">
+                        Delivery
+                    </button>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- EVENTS PANEL -->
+
+            <div class="service-panel active" id="tab-events">
+
+                <div>
+
+                    <span class="eyebrow-label">Gatherings</span>
+
+                    <h3>Celebrations &amp; Group Tables</h3>
+
+                    <p>
+                        Host birthdays, family dinners, and weekend get-togethers in
+                        a warm setting with curated dishes and attentive service.
+                    </p>
+
+                    <p>
+                        Make every gathering a little more special at The Cozy Table.
+                    </p>
+
+                </div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1000"
+                    alt="Events dining"
+                >
+
+            </div>
+
+
+
+            <!-- SPECIAL MENUS PANEL -->
+
+            <div class="service-panel" id="tab-specials">
+
+                <div>
+
+                    <span class="eyebrow-label">Limited Deals</span>
+
+                    <h3>Seasonal Offers &amp; Combos</h3>
+
+                    <p>
+                        Take advantage of our promotional deals including up to 50% OFF
+                        and Buy 1 Get 1 offers on selected favourites.
+                    </p>
+
+                </div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1000"
+                    alt="Special menus"
+                >
+
+            </div>
+
+
+
+            <!-- DELIVERY PANEL -->
+
+            <div class="service-panel" id="tab-delivery">
+
+                <div>
+
+                    <span class="eyebrow-label">At Your Doorstep</span>
+
+                    <h3>Fast &amp; Fresh Ordering</h3>
+
+                    <p>
+                        Add your favourite dishes directly to your cart and enjoy
+                        freshly prepared food at home with ease.
+                    </p>
+
+                    <a href="{% url 'menu' %}" class="lux-btn">
+                        Order Now
+                    </a>
+
+                </div>
+
+                <img
+                    src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=1000"
+                    alt="Food delivery"
+                >
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- VISITORS REVIEWS -->
+
+    <section class="reviews-section reveal">
+
+        <div class="home-container">
+
+            <span class="eyebrow-label">Learn more about</span>
+
+            <h2 class="display-title echo-heading"
+                data-text="What Our Visitors Say">
+
+                What Our Visitors Say
+
+            </h2>
+
+
+            <div class="reviews-grid">
+
+
+                <div class="review-card">
+
+                    <div class="review-top">
+
+                        <span>ANGELA</span>
+
+                        <span>★★★★★</span>
+
+                    </div>
+
+                    <p>
+                        Had dinner at this warm place and loved the atmosphere.
+                        The food is fresh, flavourful, and consistently great.
+                    </p>
+
+                </div>
+
+
+
+                <div class="review-card">
+
+                    <div class="review-top">
+
+                        <span>MARIA</span>
+
+                        <span>★★★★★</span>
+
+                    </div>
+
+                    <p>
+                        Really love this spot. Cozy, stylish, and welcoming with
+                        delicious pizzas, pasta, and refreshing drinks.
+                    </p>
+
+                </div>
+
+
+
+                <div class="review-card">
+
+                    <div class="review-top">
+
+                        <span>ANDREW</span>
+
+                        <span>★★★★★</span>
+
+                    </div>
+
+                    <p>
+                        Great vibe, friendly team, and memorable meals. Every visit
+                        feels comfortable and special.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- CONTACT / BOOK TABLE SECTION -->
+
+    <section class="contact-booking-section reveal" id="contact">
+
+        <div class="home-container">
+
+            <div class="booking-box">
+
+                <span class="eyebrow-label">
+                    We Would Love To See You
+                </span>
+
+                <h2 class="display-title echo-heading"
+                    data-text="Your Table Is Waiting.">
+
+                    Your Table Is Waiting.
+
+                </h2>
+
+
+                <!-- BOOKING FORM -->
+
+                <form class="booking-form" id="quickBookingForm">
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Name"
+                        required
+                    >
+
+                    <input
+                        type="number"
+                        name="persons"
+                        min="1"
+                        placeholder="Persons"
+                        required
+                    >
+
+                    <input
+                        type="text"
+                        name="timing"
+                        placeholder="Timing (e.g. 7:30 PM)"
+                        required
+                    >
+
+                    <input
+                        type="date"
+                        name="date"
+                        required
+                    >
+
+                    <div class="booking-msg" id="bookingMsg"></div>
+
+                    <div class="booking-submit-wrap">
+
+                        <button type="submit" class="lux-btn">
+                            Book A Table
+                        </button>
+
+                    </div>
+
+                </form>
+
+
+                <div style="margin-top: 24px;">
+
+                    <a href="{% url 'register' %}"
+                       class="text-link-gold">
+                        Join Our Family →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+
+    /* PROMO SLIDER */
+
+    const slides = document.querySelectorAll(".promo-slide");
+
+    const dots = document.querySelectorAll(".slider-dot");
+
+    let currentSlide = 0;
+
+    let slideTimer = null;
+
+
+    function showSlide(index) {
+
+        clearTimeout(slideTimer);
+
+        // Pause previous video
+
+        const oldVideo = slides[currentSlide].querySelector("video");
+
+        if (oldVideo) {
+            oldVideo.pause();
+        }
+
+
+        // Remove active class
+
+        slides.forEach((s) => s.classList.remove("active"));
+
+        dots.forEach((d) => d.classList.remove("active"));
+
+
+        // Set current slide
+
+        currentSlide = (index + slides.length) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+
+        dots[currentSlide].classList.add("active");
+
+
+        // Play video if current slide contains video
+
+        const currentVideo = slides[currentSlide].querySelector("video");
+
+        if (currentVideo) {
+
+            currentVideo.currentTime = 0;
+
+            currentVideo.play().catch(() => {});
+
+        } else {
+
+            // Image slide automatically changes after 5 seconds
+
+            slideTimer = setTimeout(() => {
+
+                nextSlide();
+
+            }, 5000);
+
+        }
+
+    }
+
+
+    function nextSlide() {
+
+        showSlide(currentSlide + 1);
+
+    }
+
+
+    // Video end event
+
+    slides.forEach((slide, index) => {
+
+        const video = slide.querySelector("video");
+
+        if (video) {
+
+            video.addEventListener("ended", () => {
+
+                if (currentSlide === index) {
+
+                    nextSlide();
+
+                }
+
+            });
+
+        }
+
+    });
+
+
+    // Slider dots click functionality
+
+    dots.forEach((dot, index) => {
+
+        dot.addEventListener("click", () => {
+
+            showSlide(index);
+
+        });
+
+    });
+
+
+    // Start slider
+
+    if (slides.length) {
+
+        showSlide(0);
+
+    }
+
+
+
+    /* SERVICE TABS */
+
+    const tabs = document.querySelectorAll(".service-tab");
+
+    const panels = document.querySelectorAll(".service-panel");
+
+
+    tabs.forEach((tab) => {
+
+        tab.addEventListener("click", () => {
+
+            tabs.forEach((t) => t.classList.remove("active"));
+
+            panels.forEach((p) => p.classList.remove("active"));
+
+            tab.classList.add("active");
+
+            const target = document.getElementById(
+                "tab-" + tab.dataset.tab
+            );
+
+            if (target) {
+
+                target.classList.add("active");
+
+            }
+
+        });
+
+    });
+
+
+
+    /* QUICK BOOKING MESSAGE */
+
+    const bookingForm = document.getElementById("quickBookingForm");
+
+    const bookingMsg = document.getElementById("bookingMsg");
+
+
+    if (bookingForm && bookingMsg) {
+
+        bookingForm.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            bookingMsg.textContent =
+                "Request noted! We look forward to welcoming you at The Cozy Table.";
+
+            bookingForm.reset();
+
+        });
+
+    }
+
+
+
+    /* SCROLL REVEAL ANIMATION */
+
+    const revealEls = document.querySelectorAll(".reveal");
+
+
+    const observer = new IntersectionObserver(
+
+        (entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("active");
+
+                    observer.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+
+        { threshold: 0.12 }
+
+    );
+
+
+    revealEls.forEach((el) => observer.observe(el));
+
+
+});
+
+</script>
+
+{% endblock %}

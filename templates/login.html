@@ -1,0 +1,251 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | The Cozy Table</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #1b100d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            color: #49392f;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 1000px;
+            min-height: 580px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #f5f0e6;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        .login-left {
+            background: #493027;
+            color: #f5f0e6;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .login-left img {
+            width: 230px;
+            max-width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .login-left h1 {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .login-left p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #e5d4c5;
+        }
+
+        .login-right {
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .login-right h2 {
+            font-size: 34px;
+            color: #493027;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #88776c;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 15px;
+            border: 1px solid #d8c9b9;
+            border-radius: 8px;
+            outline: none;
+            background: white;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: #c87836;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: #c87836;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .login-btn:hover {
+            background: #a85d27;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .bottom-text a {
+            color: #c87836;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        @media(max-width: 750px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .login-left {
+                padding: 30px;
+            }
+
+            .login-left img {
+                width: 150px;
+            }
+
+            .login-left h1 {
+                font-size: 27px;
+            }
+
+            .login-right {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="login-left">
+
+        <img src="{% static 'images/chef.png' %}" alt="Chef">
+
+        <h1>The Cozy Table</h1>
+
+        <p>
+            Good Food, Great Memories.
+            <br>
+            Welcome back! Login to continue
+            your delicious journey.
+        </p>
+
+    </div>
+
+
+    <div class="login-right">
+
+        <h2>Welcome Back!</h2>
+
+        <p class="subtitle">
+            Login to your account.
+        </p>
+
+        {% if error %}
+            <p class="error">{{ error }}</p>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>Username</label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit" class="login-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p class="bottom-text">
+            Don't have an account?
+            <a href="{% url 'register' %}">Create Account</a>
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+</html>
